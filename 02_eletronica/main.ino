@@ -1,8 +1,14 @@
+// Monitor de estufa com ESP32
+// Exame Final Maker Lab - Felipe Capriotti - RM 98460
+// Le temperatura, umidade e luz, classifica o ambiente e avisa com LEDs, LCD, serial e buzzer
+
+// bibliotecas usadas
 #include <Arduino.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <DHTesp.h>
 
+// pinos do ESP32 (os mesmos da tabela de conexoes)
 constexpr uint8_t PIN_DHT = 15;
 constexpr uint8_t PIN_LDR = 34;
 constexpr uint8_t PIN_LED_VERDE = 25;
@@ -13,34 +19,45 @@ constexpr uint8_t PIN_BOTAO = 13;
 constexpr uint8_t PIN_SDA = 21;
 constexpr uint8_t PIN_SCL = 22;
 
+// configuracao do LCD 16x2 com modulo I2C
 constexpr uint8_t LCD_ENDERECO = 0x27;
 constexpr uint8_t LCD_COLUNAS = 16;
 constexpr uint8_t LCD_LINHAS = 2;
 
+// tempos em milissegundos
+// o DHT22 so atualiza a cada 2s, por isso esse intervalo
 constexpr unsigned long INTERVALO_LEITURA_MS = 2000;
 constexpr unsigned long DEBOUNCE_MS = 50;
 constexpr unsigned long BEEP_LIGADO_MS = 200;
 constexpr unsigned long BEEP_DESLIGADO_MS = 300;
 
+// o modulo do LDR no Wokwi manda valor alto no escuro, entao inverto pra luz alta = percentual alto
+// se no teste a luz ficar ao contrario, troca pra false
 constexpr bool LDR_INVERTIDO = true;
 constexpr int ADC_MAXIMO = 4095;
 
+// limites de classificacao da estufa
+// temperatura em graus Celsius
 constexpr float TEMP_CRITICA_MIN = 15.0;
 constexpr float TEMP_CRITICA_MAX = 32.0;
 constexpr float TEMP_NORMAL_MIN = 20.0;
 constexpr float TEMP_NORMAL_MAX = 28.0;
 
+// umidade em porcentagem
 constexpr float UMID_CRITICA_MIN = 50.0;
 constexpr float UMID_CRITICA_MAX = 90.0;
 constexpr float UMID_NORMAL_MIN = 60.0;
 constexpr float UMID_NORMAL_MAX = 80.0;
 
+// luminosidade em porcentagem (0 a 100)
 constexpr int LUZ_CRITICA_MIN = 20;
 constexpr int LUZ_NORMAL_MIN = 40;
 constexpr int LUZ_NORMAL_MAX = 85;
 
+// os tres estados. o numero maior e o pior, isso ajuda a comparar depois
 enum Estado : uint8_t { NORMAL = 0, ATENCAO = 1, CRITICO = 2 };
 
+// guarda uma leitura completa dos sensores
 struct Leitura {
   float temperatura;
   float umidade;
@@ -48,21 +65,25 @@ struct Leitura {
   bool valida;
 };
 
+// objetos dos sensores e do display
 DHTesp dht;
 LiquidCrystal_I2C lcd(LCD_ENDERECO, LCD_COLUNAS, LCD_LINHAS);
 
+// variaveis de controle do sistema
 Estado estadoAtual = NORMAL;
 Leitura ultimaLeitura = {0.0, 0.0, 0, false};
 bool estadoDefinido = false;
 bool alarmeSilenciado = false;
 bool buzzerLigado = false;
 
+// controle de tempo com millis() e do botao (debounce)
 unsigned long ultimaLeituraMs = 0;
 unsigned long ultimaTrocaBuzzerMs = 0;
 unsigned long ultimaMudancaBotaoMs = 0;
 bool ultimoNivelBotao = HIGH;
 bool nivelEstavelBotao = HIGH;
 
+// devolve o nome do estado pra mostrar no LCD e no serial
 const char* nomeEstado(Estado estado) {
   switch (estado) {
     case NORMAL:
@@ -74,6 +95,8 @@ const char* nomeEstado(Estado estado) {
   }
 }
 
+// define se cada pino e entrada ou saida e deixa tudo desligado no inicio
+// o botao usa INPUT_PULLUP, entao apertado = LOW
 void configurarPinos() {
   pinMode(PIN_LED_VERDE, OUTPUT);
   pinMode(PIN_LED_AMARELO, OUTPUT);
@@ -86,6 +109,7 @@ void configurarPinos() {
   digitalWrite(PIN_BUZZER, LOW);
 }
 
+// le o LDR (0 a 4095) e converte pra porcentagem
 int lerLuminosidade() {
   int bruto = analogRead(PIN_LDR);
   int percentual = map(bruto, 0, ADC_MAXIMO, 0, 100);
@@ -95,12 +119,14 @@ int lerLuminosidade() {
   return constrain(percentual, 0, 100);
 }
 
+// confere se a leitura do DHT22 faz sentido (nao e NaN e esta dentro da faixa do sensor)
 bool leituraDhtValida(float temperatura, float umidade) {
   return !isnan(temperatura) && !isnan(umidade) &&
          temperatura >= -40.0 && temperatura <= 80.0 &&
          umidade >= 0.0 && umidade <= 100.0;
 }
 
+// le todos os sensores e ja marca se a leitura e valida
 Leitura lerSensores() {
   Leitura leitura;
   TempAndHumidity dados = dht.getTempAndHumidity();
@@ -111,6 +137,7 @@ Leitura lerSensores() {
   return leitura;
 }
 
+// cada funcao classifica uma variavel usando os limites la de cima
 Estado classificarTemperatura(float temperatura) {
   if (temperatura < TEMP_CRITICA_MIN || temperatura > TEMP_CRITICA_MAX) {
     return CRITICO;
@@ -141,6 +168,7 @@ Estado classificarLuminosidade(int luminosidade) {
   return ATENCAO;
 }
 
+// o estado do ambiente e o pior entre temperatura, umidade e luz
 Estado classificarAmbiente(const Leitura& leitura) {
   Estado pior = classificarTemperatura(leitura.temperatura);
   Estado umidade = classificarUmidade(leitura.umidade);
@@ -154,12 +182,15 @@ Estado classificarAmbiente(const Leitura& leitura) {
   return pior;
 }
 
+// acende so o LED do estado atual
 void atualizarLeds(Estado estado) {
   digitalWrite(PIN_LED_VERDE, estado == NORMAL ? HIGH : LOW);
   digitalWrite(PIN_LED_AMARELO, estado == ATENCAO ? HIGH : LOW);
   digitalWrite(PIN_LED_VERMELHO, estado == CRITICO ? HIGH : LOW);
 }
 
+// atualiza o estado e os LEDs
+// se saiu do critico, libera o silencio pra um proximo critico tocar de novo
 void aplicarEstado(Estado novoEstado) {
   if (!estadoDefinido || novoEstado != estadoAtual) {
     Serial.print("Estado: ");
@@ -173,6 +204,8 @@ void aplicarEstado(Estado novoEstado) {
   atualizarLeds(novoEstado);
 }
 
+// buzzer apitando sem usar delay: liga 200ms, desliga 300ms
+// so toca se estiver critico e o alarme nao estiver silenciado
 void atualizarBuzzer() {
   bool deveTocar = estadoDefinido && estadoAtual == CRITICO && !alarmeSilenciado;
   if (!deveTocar) {
@@ -189,6 +222,7 @@ void atualizarBuzzer() {
   }
 }
 
+// escreve uma linha do LCD completando com espacos pra apagar o texto antigo
 void escreverLinha(uint8_t linha, const char* texto) {
   char buffer[LCD_COLUNAS + 1];
   snprintf(buffer, sizeof(buffer), "%-16s", texto);
@@ -196,6 +230,7 @@ void escreverLinha(uint8_t linha, const char* texto) {
   lcd.print(buffer);
 }
 
+// linha 1: temperatura, umidade e luz | linha 2: estado (e MUDO se silenciado)
 void mostrarLcd() {
   char linha1[24];
   char linha2[24];
@@ -208,11 +243,13 @@ void mostrarLcd() {
   escreverLinha(1, linha2);
 }
 
+// mostra aviso no LCD quando a leitura do DHT22 vem invalida
 void mostrarErroLcd() {
   escreverLinha(0, "Leitura invalida");
   escreverLinha(1, estadoDefinido ? nomeEstado(estadoAtual) : "Aguardando...");
 }
 
+// manda as leituras e o estado pro monitor serial
 void mostrarSerial() {
   char mensagem[96];
   snprintf(mensagem, sizeof(mensagem),
@@ -223,6 +260,7 @@ void mostrarSerial() {
   Serial.println(mensagem);
 }
 
+// faz uma leitura completa. se for invalida, descarta e mantem o ultimo estado
 void processarLeitura() {
   Leitura leitura = lerSensores();
   if (!leitura.valida) {
@@ -236,6 +274,8 @@ void processarLeitura() {
   mostrarSerial();
 }
 
+// funcao do botao: so funciona no critico
+// primeiro aperto silencia o buzzer (LED vermelho continua aceso), segundo aperto reativa
 void alternarAlarme() {
   if (estadoAtual != CRITICO) {
     return;
@@ -251,6 +291,8 @@ void alternarAlarme() {
   mostrarLcd();
 }
 
+// le o botao com debounce de 50ms pra nao contar aperto duplicado
+// so age quando o botao muda pra apertado
 void verificarBotao() {
   bool nivel = digitalRead(PIN_BOTAO);
   unsigned long agora = millis();
@@ -266,6 +308,7 @@ void verificarBotao() {
   }
 }
 
+// roda uma vez quando liga
 void setup() {
   Serial.begin(115200);
   configurarPinos();
@@ -278,6 +321,7 @@ void setup() {
   ultimaLeituraMs = millis();
 }
 
+// roda sempre: botao e buzzer ficam sendo checados toda hora, e a leitura so a cada 2s (millis)
 void loop() {
   verificarBotao();
   unsigned long agora = millis();
