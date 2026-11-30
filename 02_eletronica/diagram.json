@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "author": "Felipe Capriotti",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -243.2,
+      "left": -205.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -72,
+      "left": -152.1,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 272,
+      "left": 29.6,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_verde",
+      "top": 6,
+      "left": -255.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_amarelo",
+      "top": 82.8,
+      "left": -284.2,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_vermelho",
+      "top": 169.2,
+      "left": -313,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 81.6,
+      "left": -221.35,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 138.65,
+      "left": -222.2,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 225.05,
+      "left": -251,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 307.2,
+      "left": -67.2,
+      "rotate": 180,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 249,
+      "left": -160.2,
+      "rotate": 180,
+      "attrs": { "color": "blue" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:SDA", "esp:15", "green", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [] ],
+    [ "ldr1:GND", "esp:GND.3", "black", [] ],
+    [ "ldr1:AO", "esp:34", "orange", [] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "v86.5", "h206.21" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "v86.4", "h302.36" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "v86.6", "h302.36" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "v86.7", "h302.36" ] ],
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led_verde:A", "green", [] ],
+    [ "led_verde:C", "esp:GND.1", "black", [] ],
+    [ "esp:26", "r2:1", "gold", [] ],
+    [ "r2:2", "led_amarelo:A", "gold", [] ],
+    [ "led_amarelo:C", "esp:GND.1", "black", [] ],
+    [ "esp:27", "r3:1", "red", [] ],
+    [ "r3:2", "led_vermelho:A", "red", [] ],
+    [ "led_vermelho:C", "esp:GND.1", "black", [] ],
+    [ "esp:14", "bz1:2", "purple", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [] ],
+    [ "esp:13", "btn1:1.l", "blue", [] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

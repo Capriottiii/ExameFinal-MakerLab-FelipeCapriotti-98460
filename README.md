@@ -67,21 +67,6 @@ Este projeto é um protótipo virtual de um dispositivo que lê essas três gran
 | LCD 16x2 com I2C | Exibição das leituras e do estado |
 
 ## Conexões
-
-> Mapeamento previsto para o ESP32 DevKit. Será atualizado se o circuito final mudar.
-
-| Componente | Pino do ESP32 |
-|---|---|
-| DHT22 (dados) | GPIO 15 |
-| LDR (saída analógica) | GPIO 34 |
-| LED verde | GPIO 25 |
-| LED amarelo | GPIO 26 |
-| LED vermelho | GPIO 27 |
-| Buzzer | GPIO 14 |
-| Botão (INPUT_PULLUP) | GPIO 13 |
-| LCD I2C (SDA) | GPIO 21 |
-| LCD I2C (SCL) | GPIO 22 |
-
 A tabela completa, com alimentação e GND, fica em `02_eletronica/tabela_conexoes.md`.
 
 ---
