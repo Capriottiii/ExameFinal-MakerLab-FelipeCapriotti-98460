@@ -8,7 +8,7 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 |---|---|
 | **Autor** | Felipe Capriotti |
 | **RM** | 98460 |
-| **Turma** | _preencher_ |
+| **Turma** | 4ESPX |
 | **Modalidade TinyML** | **A**: Wokwi online, classificação por regras no ESP32, modelo demonstrado no Edge Impulse e comparação das duas abordagens |
 | **Entrega** | 04/12/2026, 23h59 |
 
@@ -18,7 +18,7 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 
 | Item | Link |
 |---|---|
-| Projeto no Wokwi | _adicionar_ |
+| Projeto no Wokwi | [text](https://wokwi.com/projects/482157540650900481) |
 | Projeto no Edge Impulse | _adicionar_ |
 | Quadro Kanban (Trello) | _adicionar_ |
 | Vídeo no YouTube | _adicionar_ |
