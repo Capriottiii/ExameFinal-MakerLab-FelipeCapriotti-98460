@@ -136,7 +136,7 @@ O projeto foi organizado em um quadro Trello com as colunas **Backlog, A fazer, 
 
 ## Declaração de uso de IA generativa
 
-Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, melhorando modelo OPENSCAD com selecionamento de impressão e vizao dele junto.
+Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, melhorando modelo OPENSCAD com selecionamento de impressão e vizao dele junto e explodido, ajuste nas medidas que estavam todas fora.
 
 ## Referências
 
