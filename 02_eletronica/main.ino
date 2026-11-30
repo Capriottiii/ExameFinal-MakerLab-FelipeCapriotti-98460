@@ -236,14 +236,18 @@ void processarLeitura() {
   mostrarSerial();
 }
 
-void silenciarAlarme() {
-  if (estadoAtual != CRITICO || alarmeSilenciado) {
+void alternarAlarme() {
+  if (estadoAtual != CRITICO) {
     return;
   }
-  alarmeSilenciado = true;
+  alarmeSilenciado = !alarmeSilenciado;
   buzzerLigado = false;
   digitalWrite(PIN_BUZZER, LOW);
-  Serial.println("Alarme sonoro silenciado pelo botao");
+  if (alarmeSilenciado) {
+    Serial.println("Alarme sonoro silenciado pelo botao");
+  } else {
+    Serial.println("Alarme sonoro reativado pelo botao");
+  }
   mostrarLcd();
 }
 
@@ -257,7 +261,7 @@ void verificarBotao() {
   if (agora - ultimaMudancaBotaoMs >= DEBOUNCE_MS && nivel != nivelEstavelBotao) {
     nivelEstavelBotao = nivel;
     if (nivelEstavelBotao == LOW) {
-      silenciarAlarme();
+      alternarAlarme();
     }
   }
 }
