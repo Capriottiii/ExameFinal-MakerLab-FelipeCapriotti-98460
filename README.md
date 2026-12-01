@@ -6,8 +6,8 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 
 | | |
 |---|---|
-| **Autor** | Felipe Capriotti |
-| **RM** | 98460 |
+| **Autor** | Felipe Capriotti da Silva Santos |
+| **RM** | RM:98460 |
 | **Turma** | 4ESPX |
 | **Modalidade TinyML** | **A**: Wokwi online, classificação por regras no ESP32, modelo demonstrado no Edge Impulse e comparação das duas abordagens |
 | **Entrega** | 04/12/2026, 23h59 |
