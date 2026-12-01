@@ -113,10 +113,10 @@ Teste para ver como o sistema se comporta com uma combinação de valores que n�
 
 **Resultado obtido (Wokwi):** [preencher: estado no LCD, LED aceso e linha do Monitor Serial]
 
-**Resultado obtido (Edge Impulse):** [preencher: classe prevista e confiança]
+**Resultado obtido (Edge Impulse):** o modelo ficou **incerto** (uncertain). As probabilidades foram CRÍTICO 0,55, ATENÇÃO 0,44 e NORMAL 0,01, e nenhuma passou do limiar de confiança de 0,6 do Edge Impulse.
 
-**Análise:** [preencher: se as regras e o modelo concordaram e o que isso indica sobre a generalização do modelo]
+**Análise:** as regras e o modelo não concordaram de forma conclusiva. As regras dão ATENÇÃO, e o modelo não conseguiu decidir, com 0,55 para CRÍTICO e 0,44 para ATENÇÃO. Isso era esperado numa região que ficou fora do treino, e mostra que o modelo generaliza mal para combinações inéditas. O ponto positivo é que ele não afirmou NORMAL (0,01), e o erro mais perigoso seria esse. As regras do ESP32 continuam sendo a referência nos limites. (Resultado do Wokwi: [preencher: estado no LCD, LED aceso e linha do Monitor Serial])
 
 ![Combinação inédita no Wokwi](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Combinacao_inedita_wokwi.png)
 
-![Combinação inédita no Edge Impulse](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Combinacao_inedita_edge.png)
+![Combinação inédita no Edge Impulse](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/03_tinyml/prints/cenarios/cenario_5.png)
