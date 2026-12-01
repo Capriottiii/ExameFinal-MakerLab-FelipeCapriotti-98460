@@ -1,5 +1,17 @@
 ## Testes
 
+### Correspondência com os 7 testes exigidos no enunciado
+
+| Teste exigido | Testes deste documento |
+|---|---|
+| Condição normal | 7 |
+| Condição de atenção | 4 e 5 |
+| Condição crítica | 1, 3, 6 e 8 |
+| Reconhecimento do alerta pelo botão | 2 e 6 |
+| Retorno ao normal e novo alerta crítico | 9 |
+| Condição próxima ao limite entre classes | 10 |
+| Combinação de valores não utilizada no treinamento | 11 |
+
 ### 1. Umido Critico
 
 Houve a alteração do nivel de umidade para averiguar se houve mudança no LED, se apareceu no LCD e se no serial e buzzer informavam a leitura
@@ -52,13 +64,19 @@ Alterei todos os valores para estrapolar e ligar o alerta critico sem ser mudo
 
 ### 9. Retorno ao normal e novo alerta crítico
 
-Teste para verificar se, depois que o alerta crítico termina e o ambiente volta ao normal, uma nova ocorrência crítica faz o buzzer tocar de novo. Foram usados dois prints: o retorno do crítico para o normal e o novo crítico.
+Teste para verificar se, depois que o alerta crítico termina e o ambiente volta ao normal, uma nova ocorrência crítica faz o buzzer tocar de novo. A temperatura ficou em 24,0 °C e a luz em 76 % o tempo todo, e só a umidade foi alterada. Foram usados dois prints: o retorno do crítico para o normal e o novo crítico.
 
-**Resultado esperado:** ao voltar para a faixa normal o LED verde acende, o LED vermelho apaga e o "MUDO" some do LCD. No novo crítico o LED vermelho acende e o buzzer volta a tocar, mesmo que o alarme anterior tenha sido silenciado.
+**Resultado esperado:** ao voltar para a faixa normal o LED verde acende, o LED vermelho apaga e o "MUDO" some do LCD. No novo crítico o LED vermelho acende e o alarme sonoro volta a estar ativo, mesmo que o alarme anterior tenha sido silenciado.
 
-**Valores usados:** [preencher: temperatura, umidade e luz em cada etapa]
+**Valores usados:**
+- Retorno ao normal: com o alarme silenciado, a umidade passou de 14,5 % (crítico) para 96,5 % (também crítico), depois 84,5 % (atenção) e por fim 72,5 % (normal).
+- Novo crítico: partindo do normal (60,0 % e 69,0 % de umidade), a umidade foi levada a 14,5 %.
 
-**Resultado obtido:** [preencher: o que apareceu no LCD, nos LEDs e no buzzer em cada etapa]
+**Resultado obtido:**
+- No retorno, o Monitor Serial mostrou a sequência "Estado: ATENCAO" e depois "Estado: NORMAL". No fim, o LCD exibia "T24.0C U72% L76% NORMAL", o LED verde estava aceso, e o "MUDO" não aparecia mais. Na passagem direta de 14,5 % para 96,5 % o alarme continuou silenciado, porque o ambiente não saiu do estado crítico.
+- No novo crítico, o Serial mostrou "Estado: CRITICO" e o LED vermelho acendeu. Ao apertar o botão, o Serial mostrou "Alarme sonoro silenciado pelo botao" e o LCD passou a exibir "CRITICO MUDO". Essa mensagem só aparece quando o alarme estava ativo no momento do aperto. Se o silêncio anterior tivesse permanecido, o botão teria reativado o som e a mensagem seria outra.
+
+**Análise:** o comportamento bateu com o esperado. O silêncio é desfeito quando o ambiente sai do estado crítico, e uma nova ocorrência crítica volta a ativar o alerta sonoro. O som do buzzer não aparece no print, por isso a comprovação está nas mensagens do Monitor Serial.
 
 ![Retorno ao normal](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Retirbi_crit_p2.png)
 
@@ -66,14 +84,39 @@ Teste para verificar se, depois que o alerta crítico termina e o ambiente volta
 
 ### 10. Condição próxima ao limite entre classes
 
-Teste para verificar se o estado muda exatamente no limite definido na tabela de critérios, e não antes nem depois. Os valores foram colocados colados na fronteira entre duas classes. Foram usados dois prints, um de cada lado do limite.
+Teste para verificar se o estado muda no limite definido na tabela de critérios. A temperatura foi mantida em 28,0 °C, que é o limite superior da faixa normal, e a umidade foi movida em torno dos limites de 80 % e 90 %. A luz ficou em 76 %. Foram usados dois prints.
 
-**Resultado esperado:** com os limites do código, 28,0 °C continua NORMAL e 28,1 °C passa para ATENÇÃO (o mesmo vale para 32,0 °C em ATENÇÃO e 32,1 °C em CRÍTICO). Para os outros sensores a lógica é a mesma.
+**Resultado esperado:** com os limites do código, 28,0 °C continua NORMAL, porque o limite faz parte da faixa normal. Para a umidade, até 80 % é NORMAL, acima de 80 % e até 90 % é ATENÇÃO, e acima de 90 % é CRÍTICO.
 
-**Valores usados:** [preencher: variável testada e os dois valores usados]
+**Valores usados:** temperatura fixa em 28,0 °C. Umidade em 72,5 %, 77,5 %, 83,5 % e 90,5 %.
 
-**Resultado obtido:** [preencher: estado mostrado em cada valor e se bateu com o esperado]
+**Resultado obtido:**
+- Com 28,0 °C e 72,5 % de umidade, o LCD mostrou "NORMAL" e o LED verde ficou aceso. O mesmo vale para 77,5 %.
+- Com 83,5 % de umidade, o Serial registrou ATENÇÃO.
+- Com 90,5 % de umidade, o LCD mostrou "CRITICO" e o LED vermelho acendeu.
+
+**Análise:** o sistema respeitou os limites. A temperatura de 28,0 °C, no limite da faixa normal, não mudou o estado, e a umidade mudou de classe ao cruzar 80 % e 90 %. Os valores de umidade usados ficaram próximos dos limites, e não exatamente neles (por exemplo, 90,5 % em vez de 90,0 %).
 
 ![Limite, parte 1](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Estressando_limites.png)
 
 ![Limite, parte 2](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Estressando_limites_p2.png)
+
+### 11. Combinação não utilizada no treinamento
+
+Teste para ver como o sistema se comporta com uma combinação de valores que não existe no dataset. A combinação T = 18,0 °C, U = 85,0 % e L ≈ 90 % está numa região reservada: o script `gerar_dataset.py` exclui de propósito temperatura entre 16 e 19 °C, umidade entre 83 e 88 % e luz entre 88 e 95 % (ver `03_tinyml/dataset/metodologia_dataset.md`). Por isso nenhuma amostra de treino ou de teste tem essa combinação.
+
+**Resultado esperado:**
+- Regras (ESP32 no Wokwi): ATENÇÃO, porque as três variáveis estão em faixa de atenção. LED amarelo aceso.
+- Modelo (Edge Impulse): ATENÇÃO, se generalizar bem. A resposta é registrada na Live classification, cenário 5.
+
+**Valores usados:** temperatura 18,0 °C, umidade 85,0 % e luz ajustada até o LCD mostrar cerca de 90 %.
+
+**Resultado obtido (Wokwi):** [preencher: estado no LCD, LED aceso e linha do Monitor Serial]
+
+**Resultado obtido (Edge Impulse):** [preencher: classe prevista e confiança]
+
+**Análise:** [preencher: se as regras e o modelo concordaram e o que isso indica sobre a generalização do modelo]
+
+![Combinação inédita no Wokwi](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Combinacao_inedita_wokwi.png)
+
+![Combinação inédita no Edge Impulse](https://github.com/Capriottiii/ExameFinal-MakerLab-FelipeCapriotti-98460/blob/main/06_testes/prints/Combinacao_inedita_edge.png)
