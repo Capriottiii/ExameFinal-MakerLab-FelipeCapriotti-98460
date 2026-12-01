@@ -6,8 +6,8 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 
 | | |
 |---|---|
-| **Autor** | Felipe Capriotti |
-| **RM** | 98460 |
+| **Autor** | Felipe Capriotti da Silva Santos |
+| **RM** | RM:98460 |
 | **Turma** | 4ESPX |
 | **Modalidade TinyML** | **A**: Wokwi online, classificação por regras no ESP32, modelo demonstrado no Edge Impulse e comparação das duas abordagens |
 | **Entrega** | 04/12/2026, 23h59 |
@@ -20,7 +20,7 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 |---|---|
 | Projeto no Wokwi | [text](https://wokwi.com/projects/482157540650900481) |
 | Projeto no Edge Impulse | _adicionar_ |
-| Quadro Kanban (Trello) | _adicionar_ |
+| Quadro Kanban (Trello) | https://trello.com/b/S7V2dlHq/examegsmakerlabrm98460 |
 | Vídeo no YouTube | _adicionar_ |
 
 ---
@@ -136,7 +136,7 @@ O projeto foi organizado em um quadro Trello com as colunas **Backlog, A fazer, 
 
 ## Declaração de uso de IA generativa
 
-Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, melhorando modelo OPENSCAD com selecionamento de impressão e vizao dele junto e explodido, ajuste nas medidas que estavam todas fora, ajuste de documentação de codigo main.ino (projeto já feito no wokwi pessoal, apenas reaproveitamento de lógica),  
+Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, Apoio também na montagem e estruturação dos componentes presentes no PDF, melhorando modelo OPENSCAD com selecionamento de impressão e visao dele junto e explodido, ajuste nas medidas que estavam desalinhadas, ajuste de documentação de codigo main.ino  
 
 ## Referências
 
