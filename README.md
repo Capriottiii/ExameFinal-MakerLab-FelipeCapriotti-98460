@@ -136,7 +136,7 @@ O projeto foi organizado em um quadro Trello com as colunas **Backlog, A fazer, 
 
 ## Declaração de uso de IA generativa
 
-Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, Apoio também na montagem e estruturação dos componentes presentes no PDF, melhorando modelo OPENSCAD com selecionamento de impressão e visao dele junto e explodido, ajuste nas medidas que estavam desalinhadas, ajuste de documentação de codigo main.ino  
+Foi utilizada IA generativa (Claude, da Anthropic) como apoio em:  rascunho da estrutura do README, Apoio também na montagem e estruturação dos componentes presentes no PDF, melhorando modelo OPENSCAD com selecionamento de impressão e visao dele junto e explodido, ajuste nas medidas que estavam desalinhadas, ajuste de documentação de codigo main.ino  Na parte inteira de tinyML ajudando nos scripts e como mexo na ferramenta. é importante falar que a acuracia do modelo e os refinos foram minha pessoa que editou. Não houve interferencia de IA para tentativa de melhores modelos de classificacao
 
 ## Referências
 
