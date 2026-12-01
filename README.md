@@ -81,7 +81,6 @@ Os limites foram pensados para uma estufa de hortaliças e folhosas. **O estado 
 | ATENÇÃO | 15 a 20 °C ou 28 a 32 °C | 50 a 60 % ou 80 a 90 % | 20 a 40 % ou acima de 85 % | LED amarelo |
 | CRÍTICO | abaixo de 15 °C ou acima de 32 °C | abaixo de 50 % ou acima de 90 % | abaixo de 20 % | LED vermelho + buzzer |
 
-A justificativa de cada faixa está no relatório (`05_documentacao/`).
 
 ## Comportamento do sistema
 
