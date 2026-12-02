@@ -109,7 +109,7 @@ Caixa paramétrica feita em OpenSCAD, com módulos separados para base, tampa, p
 - Nome e RM incorporados à peça.
 
 Dimensões principais: 
-
+01_modelagem_3D/medidas.md
 ---
 
 ## Estrutura do repositório
