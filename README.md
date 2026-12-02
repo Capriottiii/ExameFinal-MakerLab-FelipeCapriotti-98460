@@ -124,10 +124,6 @@ ExameFinal-MakerLab-FelipeCapriotti-98460/
 ├── 05_documentacao/      relatório em PDF
 └── 06_testes/            evidências dos testes
 ```
-
-## Como reproduzir
-
-
 ---
 
 ## Gerenciamento
