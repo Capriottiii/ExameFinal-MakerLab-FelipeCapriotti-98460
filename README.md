@@ -22,7 +22,7 @@ Exame Final da disciplina **Project-Based Maker Lab – 2026.2**, usando OpenSCA
 | Projeto no Edge Impulse | [link edge](https://studio.edgeimpulse.com/studio/1179626) |
 | Quadro Kanban (Trello) | https://trello.com/b/S7V2dlHq/examegsmakerlabrm98460 |
 | Documentação PDF | `05_documentacao` |
-| Vídeo no YouTube | _adicionar_ |
+| Vídeo no YouTube | https://www.youtube.com/watch?v=z6UOwVif-hk |
 
 ---
 
